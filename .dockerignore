@@ -1,0 +1,33 @@
+.git
+.github
+.gitignore
+.dockerignore
+README.md
+LICENSE
+Makefile
+docker-compose.yml
+docker-compose.*.yml
+
+# Build artifacts
+dist/
+bin/
+*.exe
+
+# Local secrets / state — must never enter the image
+.env
+.env.*
+config.yaml
+*.db
+*.sqlite
+*.sqlite3
+logs/
+models/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+
+# IDE / OS noise
+.idea/
+.vscode/
+.DS_Store

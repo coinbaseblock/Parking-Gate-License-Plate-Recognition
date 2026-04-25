@@ -1,0 +1,22 @@
+services:
+  parkgate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VERSION: ${VERSION:-dev}
+        COMMIT: ${COMMIT:-local}
+        BUILD_DATE: ${BUILD_DATE:-unknown}
+    image: parkgate-lpr:${VERSION:-dev}
+    container_name: parkgate-lpr
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/data
+      - ./logs:/app/logs
+      - ./models:/app/models:ro
+    # Host networking simplifies RTSP/relay access on a LAN; remove if you
+    # want bridge networking instead.
+    network_mode: host
