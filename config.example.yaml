@@ -1,0 +1,67 @@
+# ParkGate LPR — example configuration.
+# Copy to config.yaml and edit. ${VAR} references are expanded from the
+# process environment (loaded from .env at startup).
+
+camera:
+  entry:
+    rtsp: "${GATE_ENTRY_RTSP}"
+    width: 1280
+    height: 720
+    ai_fps: 5
+  exit:
+    rtsp: "${GATE_EXIT_RTSP}"
+    width: 1280
+    height: 720
+    ai_fps: 5
+  reconnect_interval_seconds: 2
+  reconnect_timeout_seconds: 3
+  frame_drop_strategy: latest_only
+
+vision:
+  detector:
+    model_path: ./models/plate-detector.onnx
+    confidence_threshold: 0.75
+    iou_threshold: 0.5
+  ocr:
+    model_path: ./models/ocr-thai.onnx
+    confidence_threshold: 0.85
+    supported_chars: "0123456789กขคฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ"
+  roi:
+    enabled: false
+    x: 200
+    y: 300
+    width: 900
+    height: 420
+
+decision:
+  min_votes: 3
+  vote_window_ms: 2000
+  min_average_confidence: 0.85
+  cooldown_seconds: 10
+  dry_run: false
+
+pricing:
+  free_grace_period_minutes: 10
+  currency: THB
+  hourly_rate: 40
+  max_daily_charge: 200
+
+gate:
+  entry:
+    relay_url: "http://relay1.local:8000/open"
+    relay_hold_ms: 1200
+  exit:
+    relay_url: "http://relay2.local:8000/open"
+    relay_hold_ms: 1200
+
+runtime:
+  preferred_devices: [NPU, GPU, CPU]
+  allow_fallback: true
+
+database:
+  path: /data/parking.db
+
+logging:
+  level: INFO
+  snapshot_dir: /app/logs/snapshots
+  log_file: /app/logs/parkgate.log

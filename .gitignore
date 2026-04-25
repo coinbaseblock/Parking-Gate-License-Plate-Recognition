@@ -1,0 +1,31 @@
+# Build output
+bin/
+dist/
+*.exe
+
+# Local secrets / runtime state
+.env
+.env.*
+!.env.example
+config.yaml
+*.db
+*.sqlite
+*.sqlite3
+logs/
+models/
+data/
+
+# Snapshots
+*.jpg
+*.jpeg
+*.png
+*.mp4
+
+# Go
+vendor/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
